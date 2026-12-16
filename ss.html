@@ -1,0 +1,1206 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11142b">
+
+<title>ماموریت ستاره‌ها | بازی املایی</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #101329;
+    --purple: #9475ff;
+    --pink: #ff76b7;
+    --yellow: #ffdc72;
+    --blue: #70d8ff;
+    --green: #60e8b0;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    background:
+        radial-gradient(circle at 15% 15%,#36316d 0,transparent 30%),
+        radial-gradient(circle at 90% 80%,#37245f 0,transparent 30%),
+        linear-gradient(145deg,#11152d,#171b3b,#101329);
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+.background-stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity:.2;transform:scale(.7)}
+    to {opacity:1;transform:scale(1.3)}
+}
+
+.planet {
+    position: fixed;
+    z-index: 0;
+    font-size: 55px;
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+}
+
+.planet.one {
+    left: 3%;
+    top: 20%;
+}
+
+.planet.two {
+    right: 3%;
+    bottom: 12%;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0) rotate(-8deg)}
+    50% {transform:translateY(-20px) rotate(8deg)}
+}
+
+.app {
+    width: 100%;
+    max-width: 570px;
+    margin: auto;
+    padding: 18px 15px 35px;
+    position: relative;
+    z-index: 2;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 5px 18px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 900;
+    font-size: 16px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#a88aff,#6b62ef);
+    box-shadow: 0 5px 20px #806bff55;
+    font-size: 23px;
+}
+
+.level {
+    background: #ffffff16;
+    border: 1px solid #ffffff20;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    color: #e8dcff;
+}
+
+.glass {
+    background: linear-gradient(145deg,#ffffff17,#ffffff08);
+    border: 1px solid #ffffff25;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 28px;
+    box-shadow: 0 15px 45px #00000022;
+}
+
+.hero {
+    text-align: center;
+    padding: 20px 15px 25px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:#a78bfa20;
+    top:-90px;
+    right:-70px;
+}
+
+.hero::after {
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    background:#ff8ec420;
+    bottom:-100px;
+    left:-60px;
+}
+
+.astronaut {
+    font-size: 90px;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 29px;
+    margin: 5px 0;
+    font-weight: 900;
+    background: linear-gradient(90deg,#ffe38b,#ff9ecb,#9bdcff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #c9c7e9;
+    font-size: 13px;
+    line-height: 2;
+    margin: 8px 0;
+}
+
+.emoji-row {
+    font-size: 23px;
+    letter-spacing: 8px;
+    margin-top: 12px;
+}
+
+.section {
+    padding: 23px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0 0 12px;
+}
+
+.description {
+    color: #d3d1ed;
+    font-size: 13px;
+    line-height: 2.4;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.feature {
+    background: #ffffff0c;
+    border: 1px solid #ffffff15;
+    padding: 13px 8px;
+    border-radius: 17px;
+    font-size: 12px;
+    text-align: center;
+    color: #f0edff;
+}
+
+.feature span {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.main-btn {
+    width: 100%;
+    border: 0;
+    padding: 16px;
+    border-radius: 18px;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    background: linear-gradient(110deg,#ffdf81,#ff9dbf);
+    color: #40214f;
+    box-shadow: 0 7px 0 #ad6d8b;
+    transition: .2s;
+}
+
+.main-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 3px 0 #ad6d8b;
+}
+
+.game {
+    display: none;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.stat {
+    background: #ffffff12;
+    border: 1px solid #ffffff1e;
+    padding: 11px 5px;
+    border-radius: 17px;
+    text-align: center;
+    font-size: 11px;
+    color: #d8d5f3;
+}
+
+.stat strong {
+    display: block;
+    font-size: 19px;
+    color: var(--yellow);
+    margin-top: 4px;
+}
+
+.progress-wrap {
+    height: 10px;
+    background: #ffffff20;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#71e6c1,#73d7ff,#c59aff);
+    transition: width .4s;
+}
+
+.question-card {
+    padding: 24px 19px;
+    text-align: center;
+}
+
+.lesson-label {
+    display: inline-block;
+    background: #9c83ff2b;
+    border: 1px solid #ad96ff65;
+    padding: 8px 17px;
+    border-radius: 30px;
+    color: #d7caff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.question-icon {
+    font-size: 45px;
+    margin: 16px 0 3px;
+}
+
+.question-title {
+    font-size: 20px;
+    line-height: 2;
+    font-weight: 900;
+    margin: 10px 0 5px;
+}
+
+.question-subtitle {
+    font-size: 12px;
+    color: #c4c0e4;
+    margin-bottom: 20px;
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+}
+
+.option {
+    width: 100%;
+    min-height: 64px;
+    border-radius: 18px;
+    border: 2px solid #ffffff22;
+    background: #ffffff12;
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+    padding: 12px;
+}
+
+.option:nth-child(1) {
+    background: linear-gradient(100deg,#9475ff35,#ffffff0a);
+}
+
+.option:nth-child(2) {
+    background: linear-gradient(100deg,#ff78b735,#ffffff0a);
+}
+
+.option:nth-child(3) {
+    background: linear-gradient(100deg,#65d8ff35,#ffffff0a);
+}
+
+.option:active {
+    transform: scale(.97);
+}
+
+.option.correct {
+    background: #35dca0 !important;
+    color: #063e2e;
+    border-color: #9affd6;
+}
+
+.option.wrong {
+    background: #f36f82 !important;
+    border-color: #ffabb7;
+    color: white;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.feedback {
+    display: none;
+    padding: 15px;
+    border-radius: 17px;
+    margin-top: 18px;
+    line-height: 2;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.feedback.good {
+    display: block;
+    background: #34d99d20;
+    border: 1px solid #34d99d;
+    color: #9affd8;
+}
+
+.feedback.bad {
+    display: block;
+    background: #ffbb7020;
+    border: 1px solid #ffbb70;
+    color: #ffdcad;
+}
+
+.next-btn {
+    display: none;
+    margin-top: 15px;
+    width: 100%;
+    border: 0;
+    padding: 15px;
+    border-radius: 17px;
+    background: linear-gradient(110deg,#9b8aff,#71d8ff);
+    color: #171d49;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    padding: 28px 20px;
+}
+
+.result-icon {
+    font-size: 90px;
+    animation: float 2s infinite;
+}
+
+.result h2 {
+    color: #ffdf86;
+    font-size: 25px;
+}
+
+.final-score {
+    font-size: 45px;
+    color: #ffe28b;
+    font-weight: 900;
+    margin: 12px;
+}
+
+.result p {
+    color: #dddaf5;
+    line-height: 2.3;
+    font-size: 14px;
+}
+
+.result .main-btn {
+    margin-top: 15px;
+}
+
+.badge {
+    display: inline-block;
+    background: #ffffff12;
+    padding: 10px 18px;
+    border-radius: 30px;
+    margin-top: 10px;
+    color: #ffe5a0;
+    font-size: 13px;
+}
+
+.footer {
+    text-align: center;
+    padding: 15px 5px;
+    font-size: 11px;
+    color: #a9a7ca;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99;
+    font-size: 24px;
+    animation: burst 1.2s forwards;
+}
+
+@keyframes burst {
+    0% {
+        opacity:1;
+        transform:translateY(0) scale(.5);
+    }
+    100% {
+        opacity:0;
+        transform:translateY(-130px) scale(1.8);
+    }
+}
+
+@media(max-width:370px) {
+    .hero h1 {font-size:24px}
+    .question-title {font-size:18px}
+    .option {font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-stars" id="stars"></div>
+<div class="planet one">🪐</div>
+<div class="planet two">🌍</div>
+
+<main class="app">
+
+    <div class="topbar">
+        <div class="logo">
+            <div class="logo-icon">🚀</div>
+            ستاره‌نورد
+        </div>
+
+        <div class="level">⭐ مرحله‌ی قهرمانی</div>
+    </div>
+
+    <section class="hero glass">
+        <span class="astronaut">👨‍🚀</span>
+
+        <h1>ماموریت ستاره‌ها</h1>
+
+        <p>
+            سفری هیجان‌انگیز به کهکشان کلمات!
+            <br>
+            آماده‌ای قهرمان املای فارسی شوی؟
+        </p>
+
+        <div class="emoji-row">
+            ⭐ 🪐 🌈 🚀
+        </div>
+    </section>
+
+    <!-- صفحه شروع -->
+
+    <section class="section glass" id="start">
+
+        <h2 class="section-title">
+            🌟 سلام فضانورد کوچولو!
+        </h2>
+
+        <div class="description">
+            در این سفر باید به سفینه کمک کنی تا
+            ستاره‌های گمشده را پیدا کند.
+
+            <br>
+            با پاسخ درست، ستاره جمع کن و به
+            قهرمان کهکشان تبدیل شو!
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+                <span>📘</span>
+                ۲۴ سؤال از درس پنجم
+            </div>
+
+            <div class="feature">
+                <span>📗</span>
+                ۲۴ سؤال از درس ششم
+            </div>
+
+            <div class="feature">
+                <span>⭐</span>
+                دریافت امتیاز
+            </div>
+
+            <div class="feature">
+                <span>🏆</span>
+                نشان قهرمانی
+            </div>
+
+        </div>
+
+        <div class="description">
+            هر سؤال سه گزینه دارد؛ فقط یکی از آن‌ها درست است.
+            گزینه‌ها در هر بار نمایش سؤال جابه‌جا می‌شوند.
+        </div>
+
+        <button class="main-btn" onclick="startGame()">
+            🚀 شروع ماجراجویی
+        </button>
+
+    </section>
+
+    <!-- صفحه بازی -->
+
+    <section class="game" id="game">
+
+        <div class="stats">
+
+            <div class="stat">
+                ⭐ امتیاز
+                <strong id="score">۰</strong>
+            </div>
+
+            <div class="stat">
+                🎯 شماره سؤال
+                <strong id="number">۱</strong>
+            </div>
+
+            <div class="stat">
+                🔥 پاسخ درست
+                <strong id="correctCount">۰</strong>
+            </div>
+
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="question-card glass">
+
+            <div class="lesson-label" id="lesson">
+                درس پنجم
+            </div>
+
+            <div class="question-icon">🛸</div>
+
+            <h2 class="question-title">
+                کدام کلمه درست نوشته شده است؟
+            </h2>
+
+            <div class="question-subtitle">
+                با دقت نگاه کن و جواب درست را پیدا کن.
+            </div>
+
+            <div class="options" id="options"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="next-btn" id="next" onclick="nextQuestion()">
+                سؤال بعدی 🚀
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- صفحه پایان -->
+
+    <section class="result glass" id="result">
+
+        <div class="result-icon" id="medal">🏆</div>
+
+        <h2>آفرین قهرمان کهکشان!</h2>
+
+        <p id="resultMessage"></p>
+
+        <div class="final-score" id="finalScore">۰</div>
+
+        <div class="badge" id="badge">
+            نشان ستاره‌ای
+        </div>
+
+        <p>
+            ستاره‌های زیادی نجات دادی!
+            <br>
+            به خودت افتخار کن. 🌈
+        </p>
+
+        <button class="main-btn" onclick="restartGame()">
+            🔄 بازی دوباره
+        </button>
+
+    </section>
+
+    <footer class="footer">
+        ساخته‌شده با عشق به یادگیری و خلاقیت 🌈
+        <br>
+        بازی آموزشی فارسی دوم دبستان
+    </footer>
+
+</main>
+
+<script>
+
+// ======================================
+// بانک سؤال‌ها
+// هر ردیف:
+// [پاسخ درست، گزینه غلط اول، گزینه غلط دوم]
+// ======================================
+
+const bank = [
+
+{lesson:5,items:[
+["روزگاری","روزقاری","روزگاریی"],
+["گوسفندان","گوسپندان","گوسفاندن"],
+["درستکاری","درصتکاری","درستگاری"],
+["چوپان","چوپون","چوبان"],
+["نگهداری","نگهداریی","نگهذاری"],
+["راستگویی","راصتگویی","راستقویی"],
+["می‌دوشید","می‌دوشیت","می‌دوشیذ"],
+["صاحب","ساحب","ثاحب"],
+["نصیحت","نسیحت","نصیحتت"],
+["لبخندی","لبخنذی","لبخندیی"],
+["مزدت","مزذت","مزدط"],
+["باران","بارانن","بارون"],
+["باریدن","باریدان","باریدین"],
+["سیل","سیلّ","سییل"],
+["نجات","نقات","نجاتت"],
+["درختی","درختیی","درخدی"],
+["ناچار","ناچاز","ناچهر"],
+["باور","باورر","باوَر"],
+["ناگهان","ناگحان","ناگهانن"],
+["شنیده‌ای","شنید‌ه‌ای","شنیده‌ایی"],
+["قطره","قطرع","قطرهه"],
+["وانگهی","وانقحی","وانگهیی"],
+["دریا","ذریا","دریاه"],
+["فرو رفت","فرو رقت","فرو رفط"]
+]},
+
+{lesson:6,items:[
+["پرنده","پرندع","پرندده"],
+["جنگل","جنقل","جنگگل"],
+["شبیه","شبیح","شبیه‌ه"],
+["پرواز","پرواس","پرواذ"],
+["لانه","لانع","لانهه"],
+["آموختن","آموختان","آموخطن"],
+["دانایی","داناای","داناییی"],
+["دارکوب","دارگوب","دارکوبب"],
+["تلاش","تلاز","طلاش"],
+["خسته","خسطه","خستهه"],
+["آزاد","آصاد","آذاد"],
+["هدهد","هدهذ","هدحد"],
+["پاکیزه","پاکیزع","پاکیذه"],
+["راستگو","راصتگو","راستقو"],
+["امانت‌دار","امانت‌ذار","امانت‌دارر"],
+["مهربان","محربان","مهربانن"],
+["آموزش","آموژش","آموزشس"],
+["طوطی","توطی","طوطیی"],
+["سخنگو","سخنقو","سخنکو"],
+["دیدن","دیدان","ذیدن"],
+["گوش کردن","گوش کردان","گوش قردن"],
+["تمرین","طمرین","تمرینن"],
+["تصمیم","تسمیم","تصمیمم"],
+["توانا","طانا","توانه"]
+]}
+
+];
+
+// ======================================
+// بررسی سلامت بانک سؤال
+// جلوگیری از گزینه‌های تکراری
+// ======================================
+
+function validateBank(){
+
+    const all = [];
+
+    bank.forEach(group => {
+
+        if(group.items.length !== 24){
+            throw new Error("تعداد سؤال‌های درس باید ۲۴ باشد.");
+        }
+
+        group.items.forEach(row => {
+
+            if(row.length !== 3){
+                throw new Error("هر سؤال باید سه گزینه داشته باشد.");
+            }
+
+            const unique = new Set(row);
+
+            if(unique.size !== 3){
+                throw new Error("گزینه تکراری در بانک سؤال وجود دارد.");
+            }
+
+            if(row.some(x => !x.trim())){
+                throw new Error("گزینه خالی وجود دارد.");
+            }
+
+            all.push(row[0]);
+
+        });
+
+    });
+
+    if(all.length !== 48){
+        throw new Error("تعداد سؤال‌ها باید ۴۸ باشد.");
+    }
+
+}
+
+validateBank();
+
+// ======================================
+// ابزارهای بازی
+// ======================================
+
+let questions = [];
+let index = 0;
+let score = 0;
+let correctCount = 0;
+let answered = false;
+
+const $ = id => document.getElementById(id);
+
+function fa(n){
+
+    return String(n).replace(/[0-9]/g,
+        d => "۰۱۲۳۴۵۶۷۸۹"[d]
+    );
+
+}
+
+// الگوریتم دقیق Fisher-Yates
+
+function shuffle(array){
+
+    const result = [...array];
+
+    for(let i = result.length - 1; i > 0; i--){
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [result[i],result[j]] = [result[j],result[i]];
+
+    }
+
+    return result;
+
+}
+
+// ======================================
+// شروع بازی
+// ======================================
+
+function startGame(){
+
+    questions = [];
+
+    bank.forEach(group => {
+
+        group.items.forEach(row => {
+
+            questions.push({
+                lesson:group.lesson,
+                answer:row[0],
+                options:row
+            });
+
+        });
+
+    });
+
+    // ترتیب سؤال‌ها تصادفی می‌شود.
+    questions = shuffle(questions);
+
+    index = 0;
+    score = 0;
+    correctCount = 0;
+
+    $("start").classList.add("hidden");
+    $("result").style.display = "none";
+    $("game").style.display = "block";
+
+    renderQuestion();
+
+}
+
+// ======================================
+// نمایش سؤال
+// ======================================
+
+function renderQuestion(){
+
+    answered = false;
+
+    const q = questions[index];
+
+    $("score").innerText = fa(score);
+    $("number").innerText = fa(index + 1);
+    $("correctCount").innerText = fa(correctCount);
+
+    $("progress").style.width =
+        (index / questions.length * 100) + "%";
+
+    $("lesson").innerText =
+        q.lesson === 5
+        ? "📘 درس پنجم | چوپان درست‌کار"
+        : "📗 درس ششم | کوشا و نوشا";
+
+    $("feedback").className = "feedback";
+    $("feedback").innerHTML = "";
+
+    $("next").style.display = "none";
+
+    // گزینه‌ها تصادفی جابه‌جا می‌شوند.
+
+    const options = shuffle(q.options);
+
+    const box = $("options");
+
+    box.innerHTML = "";
+
+    options.forEach((text,i) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        button.textContent = text;
+
+        button.addEventListener("click",() => {
+
+            checkAnswer(text,button);
+
+        });
+
+        box.appendChild(button);
+
+    });
+
+}
+
+// ======================================
+// بررسی پاسخ
+// ======================================
+
+function checkAnswer(selected,button){
+
+    if(answered) return;
+
+    const q = questions[index];
+
+    const feedback = $("feedback");
+
+    const buttons = document.querySelectorAll(".option");
+
+    if(selected === q.answer){
+
+        answered = true;
+
+        score += 10;
+
+        correctCount++;
+
+        button.classList.add("correct");
+
+        buttons.forEach(b => b.disabled = true);
+
+        feedback.className = "feedback good";
+
+        feedback.innerHTML =
+            "🎉 آفرین! پاسخ درست است.<br>" +
+            "⭐ ۱۰ امتیاز گرفتی!<br>" +
+            "تو یک فضانورد باهوش هستی.";
+
+        $("score").innerText = fa(score);
+
+        $("correctCount").innerText = fa(correctCount);
+
+        celebrate();
+
+        $("next").style.display = "block";
+
+        sound(true);
+
+    }
+
+    else{
+
+        button.classList.add("wrong");
+
+        button.disabled = true;
+
+        feedback.className = "feedback bad";
+
+        feedback.innerHTML =
+            "🌈 یک بار دیگر فکر کن!<br>" +
+            "این گزینه درست نیست.<br>" +
+            "هنوز فرصت داری جواب صحیح را پیدا کنی.";
+
+        sound(false);
+
+    }
+
+}
+
+// ======================================
+// صدای ساده با Web Audio
+// بدون فایل خارجی
+// ======================================
+
+function sound(good){
+
+    try{
+
+        const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
+
+        if(!AudioContext) return;
+
+        const ctx = new AudioContext();
+
+        const oscillator = ctx.createOscillator();
+
+        const gain = ctx.createGain();
+
+        oscillator.connect(gain);
+
+        gain.connect(ctx.destination);
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.value = good ? 740 : 260;
+
+        gain.gain.setValueAtTime(.12,ctx.currentTime);
+
+        gain.gain.exponentialRampToValueAtTime(
+            .001,
+            ctx.currentTime + .25
+        );
+
+        oscillator.start();
+
+        oscillator.stop(ctx.currentTime + .25);
+
+    }catch(e){}
+
+}
+
+// ======================================
+// افکت ستاره
+// ======================================
+
+function celebrate(){
+
+    const emojis = ["⭐","✨","💫","🌟","🎉","🚀"];
+
+    for(let i=0;i<18;i++){
+
+        const el = document.createElement("div");
+
+        el.className = "burst";
+
+        el.textContent =
+            emojis[Math.floor(Math.random()*emojis.length)];
+
+        el.style.left = Math.random()*100 + "vw";
+
+        el.style.top = (45 + Math.random()*40) + "vh";
+
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(),1300);
+
+    }
+
+}
+
+// ======================================
+// سؤال بعدی
+// ======================================
+
+function nextQuestion(){
+
+    index++;
+
+    if(index < questions.length){
+
+        renderQuestion();
+
+    }else{
+
+        finishGame();
+
+    }
+
+}
+
+// ======================================
+// پایان بازی
+// ======================================
+
+function finishGame(){
+
+    $("game").style.display = "none";
+
+    $("result").style.display = "block";
+
+    $("progress").style.width = "100%";
+
+    $("finalScore").innerText = fa(score) + " ⭐";
+
+    let medal = "🌟";
+    let badge = "ستاره‌ی تلاشگر";
+    let message = "آفرین! با تمرین بیشتر قوی‌تر می‌شوی.";
+
+    if(correctCount === 48){
+
+        medal = "🏆";
+        badge = "قهرمان طلایی کهکشان";
+        message = "فوق‌العاده بود! همه‌ی سؤال‌ها را درست جواب دادی!";
+
+    }
+
+    else if(correctCount >= 40){
+
+        medal = "🥇";
+        badge = "فضانورد طلایی";
+        message = "تو یک قهرمان واقعی هستی!";
+
+    }
+
+    else if(correctCount >= 30){
+
+        medal = "🥈";
+        badge = "فضانورد نقره‌ای";
+        message = "بسیار عالی! کلی ستاره جمع کردی.";
+
+    }
+
+    else if(correctCount >= 20){
+
+        medal = "🥉";
+        badge = "فضانورد برنزی";
+        message = "آفرین! ادامه بده و بیشتر تمرین کن.";
+
+    }
+
+    $("medal").innerText = medal;
+
+    $("badge").innerText = badge;
+
+    $("resultMessage").innerText = message;
+
+    // ذخیره بهترین امتیاز
+
+    let best = Number(localStorage.getItem("spaceBest") || 0);
+
+    if(score > best){
+
+        best = score;
+
+        localStorage.setItem("spaceBest",best);
+
+    }
+
+    $("resultMessage").innerHTML +=
+        "<br>🏅 بهترین امتیاز تو: " + fa(best);
+
+    celebrate();
+
+}
+
+// ======================================
+// شروع دوباره
+// ======================================
+
+function restartGame(){
+
+    $("result").style.display = "none";
+
+    $("start").classList.remove("hidden");
+
+    $("game").style.display = "none";
+
+}
+
+// ======================================
+// ستاره‌های پس‌زمینه
+// ======================================
+
+function createStars(){
+
+    const box = $("stars");
+
+    for(let i=0;i<55;i++){
+
+        const star = document.createElement("div");
+
+        star.className = "star";
+
+        star.textContent = "✦";
+
+        star.style.left = Math.random()*100 + "%";
+
+        star.style.top = Math.random()*100 + "%";
+
+        star.style.fontSize =
+            (8 + Math.random()*13) + "px";
+
+        star.style.animationDelay =
+            Math.random()*3 + "s";
+
+        box.appendChild(star);
+
+    }
+
+}
+
+createStars();
+
+</script>
+
+</body>
+</html>
